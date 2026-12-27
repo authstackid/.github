@@ -73,7 +73,7 @@ What the security page leaves to your app, or describes as expected:
 - your logging settings, and settings the docs say to leave off in
   production
 - an access token issued before a revoke, a removed passkey or a lock,
-  used until it expires; after a lock, only while the lock gate is off
+  still accepted for as long as the docs say it lasts
 
 Also out of scope:
 

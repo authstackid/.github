@@ -37,9 +37,10 @@ Include what you can of:
 - `@authstackid/authstack-ui`, the web components and `authManager`
 - The spec, where a backend that follows it would be open to an attack
 
-A report is in scope when it breaks something the docs say AuthStack does.
-The [security page](https://authstack.id/docs/concepts/security/) lists
-most of it. For example:
+A report is in scope when it breaks something the docs say AuthStack does,
+or runs a script through a value AuthStack shows. The
+[security page](https://authstack.id/docs/concepts/security/) lists most
+of what AuthStack does. For example:
 
 - a sign-in as another person, or with an email address the attacker
   doesn't hold
@@ -48,9 +49,9 @@ most of it. For example:
 - login CSRF: a victim's browser signed in to the attacker's account
 - an access or refresh token, a magic link's token, a nonce or a session
   id in a URL a server receives, or in AuthStack's own log lines
-- a session that outlives its revocation or its user's lock, or a replaced
-  refresh cookie that works after the grace period without revoking the
-  user's sessions
+- a session that still refreshes after its revocation or its user's lock,
+  or a replaced refresh cookie that works after the grace period without
+  revoking the user's sessions
 - an open redirect through a hook's `redirectUrl` or a `returnTo`
   parameter
 - a passkey added to an account that wasn't signed in, or used for another
@@ -71,8 +72,8 @@ What the security page leaves to your app, or describes as expected:
   files
 - your logging settings, and settings the docs say to leave off in
   production
-- an access token issued before a lock, used until it expires, when the
-  lock gate is off
+- an access token issued before a revoke, a removed passkey or a lock,
+  used until it expires; after a lock, only while the lock gate is off
 
 Also out of scope:
 

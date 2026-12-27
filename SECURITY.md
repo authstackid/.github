@@ -46,8 +46,8 @@ most of it. For example:
 - a forged or replayed callback, SAML response or magic link that signs
   someone in
 - login CSRF: a victim's browser signed in to the attacker's account
-- a token, a nonce or a session id in a URL a server receives, or in
-  AuthStack's own log lines
+- an access or refresh token, a magic link's token, a nonce or a session
+  id in a URL a server receives, or in AuthStack's own log lines
 - a session that outlives its revocation or its user's lock, or a replaced
   refresh cookie that works after the grace period without revoking the
   user's sessions
@@ -58,6 +58,8 @@ most of it. For example:
 - a way to tell which email addresses have an account
 - the admin area answering a call its `AllowAccess` gate refused, or a
   locked admin
+- a script run through a value AuthStack shows, such as a person's name or
+  email address on the admin page or the registration form
 
 ## Out of scope
 
@@ -71,7 +73,11 @@ What the security page leaves to your app, or describes as expected:
   production
 - an access token issued before a lock, used until it expires, when the
   lock gate is off
-- a script running in your app's page, including XSS
+
+Also out of scope:
+
+- a script your app's own code lets into its pages, such as XSS in your
+  app
 - a compromised identity provider or email inbox
 - features not yet built
 

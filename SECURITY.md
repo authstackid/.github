@@ -12,8 +12,7 @@ report it privately anyway.
 
 Include what you can of:
 
-- the package and its version: `AuthStackId.AuthStack` or
-  `@authstackid/authstack-ui`
+- the package and its version: `AuthStack` or `@authstackid/authstack-ui`
 - the sign-in method, the store and the settings that matter
 - what an attacker could do, and what they would need first: a link the
   victim opens, an account at the same identity provider, a copy of the
@@ -31,9 +30,9 @@ Include what you can of:
 
 ## What's covered
 
-- `AuthStackId.AuthStack`, the ASP.NET Core backend: the sign-in with
-  OAuth, OpenID Connect and SAML providers, magic links and passkeys, the
-  sessions and tokens it issues, the stores, the lock and the admin area
+- `AuthStack`, the ASP.NET Core backend: the sign-in with OAuth, OpenID
+  Connect and SAML providers, magic links and passkeys, the sessions and
+  tokens it issues, the stores, the lock and the admin area
 - `@authstackid/authstack-ui`, the web components and `authManager`
 - The spec, where a backend that follows it would be open to an attack
 
